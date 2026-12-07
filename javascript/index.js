@@ -1283,7 +1283,7 @@ var maximumOddBinaryNumber = function(s) {
     */
    
 };
-let s = "010";
+// let s = "010";
 // Output: "001"
 // Explanation: Because there is just one '1', it must be in the last position. So the answer is "001".
 // console.log(maximumOddBinaryNumber(s));
