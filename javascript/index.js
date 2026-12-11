@@ -1318,40 +1318,37 @@ let num = [1,1,2,2,3,4];
 // console.log(minDistinctFreqPair(num))
 
 /**
- * 2295. Replace Elements in an Array
+ * 3983. Subsequence After One Replacement
  * 
- * replace the number operations[i][0] with operations[i][1]
+ * You are given two strings s and t consisting of lowercase English letters.
+ * You may choose at most one index in s and replace the character at that index with any lowercase English letter.
  * 
- * @param {number[]} nums
- * @param {number[][]} operations
- * @return {number[]}
+ * Return true if it is possible to make s a subsequence of t; otherwise, return false.
+ * 
+ * Hint:
+ * 1.If s.length > t.length, the answer is false.
+ * 2.First check whether s is already a subsequence of t.
+ * 3.For each index i in s, compute the earliest position in t after matching s[0..i-1], and the latest position in t before matching s[i+1..s.length - 1].
+ * 4.Try each index i of s as the character to replace. 
+ * The characters before i and after i must still be matchable in order inside t, with at least one unused position between them for the replaced character.
+ * 
+ * @param {string} s
+ * @param {string} t
+ * @return {boolean}
  */
-var arrayChange = function(nums, operations) {
-    /*
-    operations[i][0] exists in nums.
-    operations[i][1] does not exist in nums.
-    */
-   // Trick in storing nums in HashTable as [value: index] and then get index and replace value as nums[index].
-    let hashTable= new Map();
-    for(let i = 0;i < nums.length;++i) {
-      hashTable.set(nums[i],i);
+var canMakeSubsequence = function(s, t) {
+    // 最多只能從s中選任一index替換成任何英文小寫，看這樣是否能變成子序列
+    // 子序列（Subsequence）是指從原本的序列中刪除部分（甚至不刪除）元素，但不改變剩下元素相對順序所形成的新序列。
+    if(s.length !== t.length){
+      return false;
     }
-    // console.log(hashTable)
-    for(const [x,y] of operations){
-      const index = hashTable.get(x);
-      nums[index] = y;
-      hashTable.delete(x);
-      hashTable.set(y, index);
-    }
-    return nums;
+    
 };
-let nums = [1,2,4,6], operations = [[1,3],[4,7],[6,1]];
-/*
-Output: [3,2,7,1]
-Explanation: We perform the following operations on nums:
-- Replace the number 1 with 3. nums becomes [3,2,4,6].
-- Replace the number 4 with 7. nums becomes [3,2,7,6].
-- Replace the number 6 with 1. nums becomes [3,2,7,1].
-We return the final array [3,2,7,1].
-*/
-console.log(arrayChange(nums,operations));
+let s = "plane", t = "apple";
+/**
+ * false
+ * Explanation:
+ * The characters 'p', 'l', and 'e' can be matched in t, but the remaining characters cannot be matched while preserving the required order.
+ * Even after replacing any one character in s, it is impossible to make s a subsequence of t.
+ */
+console.log(canMakeSubsequence(s,t));
